@@ -174,6 +174,24 @@ def main():
         posts.append({"id": f"{d:%m%d}-night", "date": d.isoformat(), "time": SLOTS["night"],
                       "slides": [{k: v for k, v in night.items() if k != "cap"}, fact(j + 2, "count"), cta(j + 2, left)],
                       "caption": f"{night['cap']}\n\n{FOOT}\n\n{TAGS}"})
+    # 林和樹の依頼で足した2本（12/31夕方・1/1朝）。既存の画像を変えないよう最後に足す
+    posts.append({"id": "1231-eve", "date": "2026-12-31", "time": "16:00", "slides": [
+        {"kind": "msg", "eyebrow": "2026 LAST CHALLENGE", "title": "2026、\n最後の挑戦。",
+         "body": "やり残したこと、ない？ 今年の最後に、あなたのアイデアを企業にぶつけてみよう。"},
+        {"kind": "big", "eyebrow": "DEADLINE ／ エントリー締切", "big": "今日が\n締切。", "size": 150,
+         "body": "エントリーは本日12月31日まで。1分で完了、企画書は不要、参加費は無料。1人からでも出られます。"},
+        {"kind": "cta", "v": 0, "big": "ENTRY", "body": "エントリーはプロフィールのリンクから。"}],
+        "caption": "2026年、やり残したことはありませんか？\n今年最後の挑戦に、関西学生ビジネスコンテスト2027を。\nエントリーは本日12月31日まで。1分で完了・企画書不要・参加費無料・1人からOK。"
+                   f"\n\n{FOOT}\n\n{TAGS}"})
+    posts.append({"id": "0101-newyear", "date": "2027-01-01", "time": "08:00", "slides": [
+        {"kind": "msg", "eyebrow": "HAPPY NEW YEAR 2027", "title": "2027、\n今年こそ\n変われ。",
+         "body": "あけましておめでとうございます。今年を、挑戦する一年に。"},
+        {"kind": "big", "eyebrow": "FINAL STAGE ／ 本戦", "big": "3.13", "size": 230,
+         "body": "2027年3月13日（土）、滋賀県・近江八幡市文化会館で本戦を開催します。"},
+        {"kind": "big", "eyebrow": "SEE YOU IN 2027", "big": "FOLLOW", "size": 190,
+         "body": "本戦までの様子を、このアカウントでお届けします。今年もKSBCをよろしくお願いします。"}],
+        "caption": "あけましておめでとうございます。\n2027年、今年こそ変われ。\n関西学生ビジネスコンテスト2027は、3月13日（土）に滋賀県・近江八幡市文化会館で本戦を開催します。本戦までの様子をお届けするので、フォローしてお待ちください。今年もよろしくお願いします。"
+                   "\n\n#KSBC2027 #関西学生ビジネスコンテスト #ビジコン #ビジネスコンテスト #学生団体 #大学生 #高校生 #新年 #謹賀新年 #2027"})
     out = Path(__file__).with_name("posts.json")
     out.write_text(json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(posts), "posts ->", out)
